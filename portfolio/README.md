@@ -1,15 +1,15 @@
 # Portfólio: Luan Vieira
 
-Site pessoal feito à mão em HTML, CSS e JavaScript, sem framework, com tema de supervisório industrial (IHM):
-sequência de inicialização, painel P&ID animado em canvas, alarme ativo, projetos como "unidades" com
-mini gráficos ao vivo e filtros por área (Backend, Dados, Web).
+Site pessoal em HTML e CSS com animações em GSAP (ScrollTrigger e SplitText) e rolagem suave com Lenis,
+carregados por CDN, sem etapa de build: título com letras animadas, texto que acende com a rolagem,
+projetos em rolagem horizontal fixada e contadores.
 
 ## Estrutura
 
 ```
 index.html    conteúdo da página
-style.css     estilos (tema "supervisório industrial")
-script.js     animações e interações (canvas, contadores, filtros)
+style.css     estilos
+script.js     animações (GSAP, ScrollTrigger, SplitText e Lenis)
 favicon.svg
 img/          prints dos projetos (1280 px, WebP)
 ```
