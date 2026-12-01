@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luan Vieira · Backend & Dados</title>
+  <meta name="description" content="Luan Vieira, desenvolvedor Backend e de Dados em Canoas/RS. Seis anos operando uma planta industrial; hoje construo os sistemas por trás das telas.">
+  <meta property="og:title" content="Luan Vieira · Backend & Dados">
+  <meta property="og:description" content="Seis anos operando uma planta industrial. Hoje eu construo os sistemas por trás das telas.">
+  <meta property="og:image" content="img/agencia.webp">
+  <meta name="theme-color" content="#0a0d12">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sequência de inicialização -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <pre class="boot__log" id="boot-log"></pre>
+    <button class="boot__pular" type="button" id="boot-pular">Pular</button>
+  </div>
+
+  <a class="pular" href="#unidades">Pular para os projetos</a>
+  <div class="mira" id="mira" aria-hidden="true"></div>
+
+  <header class="barra">
+    <div class="caixa barra__in">
+      <a href="#" class="marca" aria-label="Luan Vieira, início">
+        <span class="marca__tag">LV-HMI</span>
+        <span class="marca__nome">Luan Vieira</span>
+      </a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#unidades"><span>01</span> Unidades</a>
+        <a href="#fluxo"><span>02</span> Stack</a>
+        <a href="#historico"><span>03</span> Histórico</a>
+        <a href="#contato" class="nav__cta">Contato</a>
+      </nav>
+      <div class="barra__status mono" aria-hidden="true">
+        <span class="lamp lamp--ok"></span> ONLINE <span class="barra__relogio" id="relogio">--:--:--</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ABERTURA -->
+    <section class="hero">
+      <canvas class="hero__grade" id="grade" aria-hidden="true"></canvas>
+      <div class="caixa hero__in">
+        <div class="hero__texto">
+          <p class="rotulo mono"><span class="lamp lamp--ok"></span> OPERADOR · CANOAS/RS</p>
+          <h1 class="hero__titulo">
+            <span class="linha"><span class="embaralha" data-texto="Do painel da">Do painel da</span></span>
+            <span class="linha"><span class="embaralha destaque" data-texto="fábrica">fábrica</span> <span class="embaralha" data-texto="ao código.">ao código.</span></span>
+          </h1>
+          <p class="hero__sub">
+            Passei seis anos operando uma planta industrial na DuPont e na IFF, de olho em telas de IHM,
+            alarmes e dados de produção. Hoje sou <strong>desenvolvedor Backend e de Dados</strong> e construo
+            os sistemas por trás dessas telas.
+          </p>
+          <div class="acoes">
+            <a href="#unidades" class="botao botao--cheio magnet">Ver projetos <span aria-hidden="true">→</span></a>
+            <a href="mailto:luuan.vieira@hotmail.com" class="botao magnet">Enviar e-mail</a>
+          </div>
+        </div>
+
+        <!-- Painel de supervisório ao vivo -->
+        <div class="painel" aria-hidden="true">
+          <div class="painel__topo mono"><span>TELA 01 · VISÃO GERAL</span><span class="ok">AUTO</span></div>
+          <canvas id="pid" class="painel__pid"></canvas>
+          <div class="painel__leituras mono">
+            <div><span>FI-101</span><b id="fi101">0.0</b><i>req/s</i></div>
+            <div><span>TI-102</span><b id="ti102">0.0</b><i>ms p95</i></div>
+            <div><span>LI-103</span><b id="li103">0</b><i>% fila</i></div>
+          </div>
+          <canvas id="trend" class="painel__trend"></canvas>
+        </div>
+      </div>
+
+      <!-- Alarme ativo -->
+      <div class="alarme" role="status">
+        <div class="alarme__fixo mono"><span class="alarme__tri" aria-hidden="true"></span> ALM-001 ATIVO</div>
+        <div class="alarme__trilho">
+          <div class="alarme__texto mono">
+            <span>Procurando vaga efetiva júnior · Backend · Dados · Engenharia de Dados · Presencial em Canoas e região, híbrido ou remoto · Formatura em dezembro de 2026 ·</span>
+            <span aria-hidden="true">Procurando vaga efetiva júnior · Backend · Dados · Engenharia de Dados · Presencial em Canoas e região, híbrido ou remoto · Formatura em dezembro de 2026 ·</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INDICADORES -->
+    <section class="kpis caixa" aria-label="Indicadores">
+      <div class="kpi revela"><span class="kpi__tag mono">KPI-01</span><b class="conta" data-alvo="6">0</b><span>anos operando uma planta industrial</span></div>
+      <div class="kpi revela"><span class="kpi__tag mono">KPI-02</span><b><span class="conta" data-alvo="600">0</span><small> t/dia</small></b><span>de soja monitorados por IHM</span></div>
+      <div class="kpi revela"><span class="kpi__tag mono">KPI-03</span><b class="conta" data-alvo="9">0</b><span>projetos publicados no GitHub</span></div>
+      <div class="kpi revela"><span class="kpi__tag mono">KPI-04</span><b class="conta" data-alvo="8.3" data-casas="1">0</b><span>média geral em Ciência da Computação</span></div>
+    </section>
+
+    <!-- UNIDADES / PROJETOS -->
+    <section class="secao" id="unidades" aria-labelledby="t-unidades">
+      <div class="caixa">
+        <header class="secao__cab revela">
+          <p class="rotulo mono">01 / UNIDADES EM OPERAÇÃO</p>
+          <h2 id="t-unidades">Projetos</h2>
+          <div class="filtros" role="tablist" aria-label="Filtrar projetos">
+            <button class="filtro ativo" data-filtro="todos" role="tab" aria-selected="true">Todos</button>
+            <button class="filtro" data-filtro="backend" role="tab" aria-selected="false">Backend</button>
+            <button class="filtro" data-filtro="dados" role="tab" aria-selected="false">Dados</button>
+            <button class="filtro" data-filtro="web" role="tab" aria-selected="false">Web</button>
+          </div>
+        </header>
+
+        <div class="unidades">
+          <!-- U-01 -->
+          <article class="unidade unidade--larga revela" data-area="backend">
+            <div class="unidade__cab mono"><span class="unidade__tag">U-01</span><span>/wager-wallet</span><span class="unidade__run"><span class="lamp lamp--ok"></span>RUN</span></div>
+            <div class="unidade__corpo">
+              <div class="unidade__visual visual-ledger" aria-hidden="true">
+                <div class="ledger mono" id="ledger"></div>
+              </div>
+              <div class="unidade__info">
+                <h3>Wager Wallet</h3>
+                <p>Serviço de carteiras que movimenta saldos de jogadores a partir de operações recebidas por HTTP ou pela fila SQS, com as mesmas garantias nos dois canais.</p>
+                <ul class="medidas mono">
+                  <li><b>3</b><span>instâncias disputando o mesmo saldo nos testes</span></li>
+                  <li><b>int64</b><span>dinheiro em centavos, sem ponto flutuante</span></li>
+                  <li><b>outbox</b><span>transacional, com recuperação após crash</span></li>
+                </ul>
+                <ul class="chips"><li>Go</li><li>PostgreSQL</li><li>AWS SQS</li><li>Keycloak</li><li>Docker</li></ul>
+                <div class="links"><a class="botao botao--peq" href="https://github.com/luuanvieira/wager-wallet" target="_blank" rel="noopener">Código ↗</a></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- U-02 -->
+          <article class="unidade revela" data-area="backend dados">
+            <div class="unidade__cab mono"><span class="unidade__tag">U-02</span><span>/monitor-processo</span><span class="unidade__run"><span class="lamp lamp--ok"></span>RUN</span></div>
+            <div class="unidade__visual" aria-hidden="true"><canvas class="mini" data-mini="ewma"></canvas></div>
+            <div class="unidade__info">
+              <h3>Monitor de Processo Industrial</h3>
+              <p>Simulador de tanque, bomba e reator com motor de alarmes no padrão ISA-18.2 e dashboard ao vivo.</p>
+              <ul class="medidas mono">
+                <li><b>~1 h</b><span>de aviso antes da falha da bomba (EWMA)</span></li>
+                <li><b>0</b><span>alarmes falsos em 40 simulações de 12 h</span></li>
+              </ul>
+              <ul class="chips"><li>Go</li><li>PostgreSQL</li><li>SSE</li><li>Prometheus</li></ul>
+              <div class="links"><a class="botao botao--peq" href="https://github.com/luuanvieira/monitor-processo" target="_blank" rel="noopener">Código ↗</a></div>
+            </div>
+          </article>
+
+          <!-- U-03 -->
+          <article class="unidade revela" data-area="dados">
+            <div class="unidade__cab mono"><span class="unidade__tag">U-03</span><span>/inmet-rs-pipeline</span><span class="unidade__run"><span class="lamp lamp--ok"></span>RUN</span></div>
+            <div class="unidade__visual" aria-hidden="true"><canvas class="mini" data-mini="chuva"></canvas></div>
+            <div class="unidade__info">
+              <h3>Clima no RS</h3>
+              <p>Pipeline com os dados das estações do INMET (2020 a 2026), em camadas bronze, silver e gold, que mostra as enchentes de 2024 em números.</p>
+              <ul class="medidas mono">
+                <li><b>500+ mm</b><span>em maio de 2024 em Porto Alegre</span></li>
+                <li><b>216 mm</b><span>em um único dia em Soledade</span></li>
+              </ul>
+              <ul class="chips"><li>Python</li><li>DuckDB</li><li>dbt</li><li>Streamlit</li></ul>
+              <div class="links"><a class="botao botao--peq" href="https://github.com/luuanvieira/inmet-rs-pipeline" target="_blank" rel="noopener">Código ↗</a></div>
+            </div>
+          </article>
+
+          <!-- U-04 -->
+          <article class="unidade revela" data-area="dados">
+            <div class="unidade__cab mono"><span class="unidade__tag">U-04</span><span>/fabrica-sql</span><span class="unidade__run"><span class="lamp lamp--ok"></span>RUN</span></div>
+            <div class="unidade__visual" aria-hidden="true"><canvas class="mini" data-mini="arvore"></canvas></div>
+            <div class="unidade__info">
+              <h3>SQL na Fábrica</h3>
+              <p>Data warehouse de um ano de operação de uma fábrica de aromas, com as regras de negócio dentro do próprio banco.</p>
+              <ul class="medidas mono">
+                <li><b>34</b><span>lotes rastreados a partir de 1 matéria-prima suspeita</span></li>
+                <li><b>11</b><span>consultas analíticas: OEE, Cpk, MTBF/MTTR</span></li>
+              </ul>
+              <ul class="chips"><li>PostgreSQL</li><li>PL/pgSQL</li><li>Python</li><li>pytest</li></ul>
+              <div class="links"><a class="botao botao--peq" href="https://github.com/luuanvieira/fabrica-sql" target="_blank" rel="noopener">Código ↗</a></div>
+            </div>
+          </article>
+
+          <!-- U-05 -->
+          <article class="unidade revela" data-area="web dados">
+            <div class="unidade__cab mono"><span class="unidade__tag">U-05</span><span>/agencia-web</span><span class="unidade__run"><span class="lamp lamp--ok"></span>RUN</span></div>
+            <figure class="unidade__visual monitor"><img src="img/agencia.webp" alt="Painel da agência: total de diamantes da semana, pódio dos três melhores hosts e gráficos" width="1280" height="800" loading="lazy"></figure>
+            <div class="unidade__info">
+              <p class="unidade__tipo mono">Cliente: Agência de Streamers Fluture</p>
+              <h3>Painel de Desempenho</h3>
+              <p>A agência controlava os pagamentos semanais dos hosts em PDF e planilha. O painel lê o relatório e mostra ranking, evolução e quem precisa de atenção.</p>
+              <ul class="chips"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>pdf.js</li></ul>
+              <div class="links"><a class="botao botao--peq" href="https://github.com/luuanvieira/agencia-web" target="_blank" rel="noopener">Código ↗</a></div>
+            </div>
+          </article>
+
+          <!-- U-06 -->
+          <article class="unidade revela" data-area="web">
+            <div class="unidade__cab mono"><span class="unidade__tag">U-06</span><span>/passione-tattoo</span><span class="unidade__run"><span class="lamp lamp--ok"></span>RUN</span></div>
+            <figure class="unidade__visual monitor"><img src="img/passione.webp" alt="Passione Tattoo Studio: página inicial escura com a caveira rosa do estúdio" width="1280" height="760" loading="lazy"></figure>
+            <div class="unidade__info">
+              <p class="unidade__tipo mono">Cliente: estúdio Passione · em equipe</p>
+              <h3>Passione Tattoo Studio</h3>
+              <p>Site de um estúdio de tatuagem real com agendamento por chat: um agente com IA conversa com o cliente e indica o tatuador pela especialidade.</p>
+              <ul class="chips"><li>Angular 19</li><li>Tailwind</li><li>Python</li><li>OpenAI API</li></ul>
+              <div class="links"><a class="botao botao--peq botao--cheio" href="https://passione-tattoo.vercel.app" target="_blank" rel="noopener">Ver online ↗</a><a class="botao botao--peq" href="https://github.com/luuanvieira/passione-tattoo" target="_blank" rel="noopener">Código ↗</a></div>
+            </div>
+          </article>
+
+          <!-- U-07 -->
+          <article class="unidade revela" data-area="web">
+            <div class="unidade__cab mono"><span class="unidade__tag">U-07</span><span>/cifras</span><span class="unidade__run"><span class="lamp lamp--ok"></span>RUN</span></div>
+            <figure class="unidade__visual monitor"><img src="img/cifrei.webp" alt="Cifrei: página inicial azul com braço de violão e lista de cifras" width="1280" height="800" loading="lazy"></figure>
+            <div class="unidade__info">
+              <h3>Cifrei</h3>
+              <p>Cifras para violão com troca de tom em um clique, rolagem automática e editor que converte o formato com acordes em cima da letra.</p>
+              <ul class="chips"><li>Angular 20</li><li>Signals</li><li>TypeScript</li></ul>
+              <div class="links"><a class="botao botao--peq botao--cheio" href="https://cifrei-luanvieira.vercel.app" target="_blank" rel="noopener">Ver online ↗</a><a class="botao botao--peq" href="https://github.com/luuanvieira/cifras" target="_blank" rel="noopener">Código ↗</a></div>
+            </div>
+          </article>
+
+          <!-- U-08 -->
+          <article class="unidade revela" data-area="web">
+            <div class="unidade__cab mono"><span class="unidade__tag">U-08</span><span>/um-pe-store</span><span class="unidade__run"><span class="lamp lamp--ok"></span>RUN</span></div>
+            <figure class="unidade__visual monitor"><img src="img/umpe.webp" alt="Um Pé Sneaker Store: página inicial com tênis azul em destaque" width="1280" height="800" loading="lazy"></figure>
+            <div class="unidade__info">
+              <h3>Um Pé Sneaker Store</h3>
+              <p>Loja de tênis que começou em HTML, CSS e JavaScript na faculdade e foi reescrita em Angular, com carrinho, favoritos e cadastro.</p>
+              <ul class="chips"><li>Angular 19</li><li>Signals</li><li>Reactive Forms</li></ul>
+              <div class="links"><a class="botao botao--peq botao--cheio" href="https://um-pe-store.vercel.app" target="_blank" rel="noopener">Ver online ↗</a><a class="botao botao--peq" href="https://github.com/luuanvieira/um-pe-store" target="_blank" rel="noopener">Código ↗</a></div>
+            </div>
+          </article>
+
+          <!-- Vaga -->
+          <article class="unidade unidade--vaga revela" data-area="backend dados web">
+            <div class="unidade__cab mono"><span class="unidade__tag">U-09</span><span>ESPAÇO RESERVADO</span><span class="unidade__run unidade__run--stby"><span class="lamp lamp--stby"></span>STBY</span></div>
+            <div class="unidade__info">
+              <h3>Próxima unidade</h3>
+              <p>Aguardando o primeiro sistema em produção dentro de um time de verdade. Pode ser o seu.</p>
+              <div class="links"><a class="botao botao--peq botao--cheio" href="#contato">Abrir chamado →</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLUXO / STACK -->
+    <section class="secao secao--escura" id="fluxo" aria-labelledby="t-fluxo">
+      <div class="caixa">
+        <header class="secao__cab revela">
+          <p class="rotulo mono">02 / P&amp;ID · DA FONTE À DECISÃO</p>
+          <h2 id="t-fluxo">Com o que eu trabalho</h2>
+        </header>
+        <ol class="pid">
+          <li class="vaso revela"><span class="vaso__tag mono">V-100 · FONTES</span><ul><li>APIs REST</li><li>Relatórios PDF</li><li>CSV / INMET</li><li>Filas (SQS)</li></ul></li>
+          <li class="vaso revela"><span class="vaso__tag mono">P-200 · SERVIÇOS</span><ul><li>Go</li><li>Python · FastAPI</li><li>Node.js · Express</li></ul></li>
+          <li class="vaso revela"><span class="vaso__tag mono">T-300 · ARMAZENA</span><ul><li>PostgreSQL</li><li>MongoDB</li><li>DuckDB</li><li>MySQL · Oracle</li></ul></li>
+          <li class="vaso revela"><span class="vaso__tag mono">R-400 · TRANSFORMA</span><ul><li>SQL · PL/pgSQL</li><li>dbt</li><li>PySpark · Databricks</li><li>Pandas</li></ul></li>
+          <li class="vaso revela"><span class="vaso__tag mono">E-500 · ENTREGA</span><ul><li>Power BI</li><li>Streamlit</li><li>React · Angular</li><li>TypeScript</li></ul></li>
+        </ol>
+        <p class="utilidades mono revela"><span>UTILIDADES</span> Docker · Docker Compose · GitHub Actions · AWS SQS · Keycloak · Prometheus · Git · Vercel · SAP</p>
+      </div>
+    </section>
+
+    <!-- HISTÓRICO -->
+    <section class="secao" id="historico" aria-labelledby="t-hist">
+      <div class="caixa">
+        <header class="secao__cab revela">
+          <p class="rotulo mono">03 / HISTÓRICO DE EVENTOS</p>
+          <h2 id="t-hist">Trajetória</h2>
+        </header>
+        <ol class="eventos" id="eventos">
+          <li class="evento revela"><span class="evento__data mono">2015 – 2017</span><h3>Técnico em Química</h3><p>Colégio Ulbra. Em 2017, estágio na Central de Laboratórios da ULBRA preparando soluções e meios de cultura.</p></li>
+          <li class="evento revela"><span class="evento__data mono">2019 – 2025</span><h3>Operador de Processos · DuPont / IFF</h3><p>Planta de soja em Esteio: cerca de 600 toneladas por dia, mais de 200 equipamentos, IHM, SAP e Excel. Identifiquei o descarte indevido de grãos bons e propus o ajuste que reduziu o desperdício. Treinei novos operadores.</p></li>
+          <li class="evento revela"><span class="evento__data mono">2022 – dez/2026</span><h3>Ciência da Computação · La Salle</h3><p>Foco em dados, bancos de dados e IA. Média geral 8.3. Formatura em dezembro de 2026.</p></li>
+          <li class="evento evento--agora revela"><span class="evento__data mono">AGORA</span><h3>Desenvolvedor Backend &amp; Dados</h3><p>Procurando minha vaga efetiva júnior para levar essa experiência de chão de fábrica para um time de tecnologia.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="secao contato" id="contato" aria-labelledby="t-contato">
+      <div class="caixa contato__in">
+        <div class="revela">
+          <p class="rotulo mono">04 / ABRIR CHAMADO</p>
+          <h2 id="t-contato">Vamos conversar?</h2>
+          <p class="contato__txt">Procuro uma vaga efetiva júnior em Backend, Dados ou Engenharia de Dados. Se você tem uma vaga, um projeto ou quer saber mais de algum trabalho daqui, me chama. Respondo rápido.</p>
+          <p class="rotulo mono"><span class="lamp lamp--ok"></span> DISPONÍVEL PARA COMEÇAR</p>
+        </div>
+        <ul class="canais revela" aria-label="Formas de contato">
+          <li class="canal">
+            <a href="mailto:luuan.vieira@hotmail.com"><span class="canal__nome mono">E-MAIL</span><span class="canal__valor">luuan.vieira@hotmail.com</span></a>
+            <button class="canal__copiar mono" type="button" data-copiar="luuan.vieira@hotmail.com">COPIAR</button>
+          </li>
+          <li class="canal"><a href="https://www.linkedin.com/in/luuanvieira" target="_blank" rel="noopener"><span class="canal__nome mono">LINKEDIN</span><span class="canal__valor">in/luuanvieira ↗</span></a></li>
+          <li class="canal"><a href="https://github.com/luuanvieira" target="_blank" rel="noopener"><span class="canal__nome mono">GITHUB</span><span class="canal__valor">luuanvieira ↗</span></a></li>
+          <li class="canal"><a href="https://wa.me/5551996428785" target="_blank" rel="noopener"><span class="canal__nome mono">WHATSAPP</span><span class="canal__valor">(51) 99642-8785 ↗</span></a></li>
+        </ul>
+        <p class="sr-only" aria-live="polite" id="aviso-copia"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="caixa rodape__in mono">
+      <span>LV-HMI v2 · Luan Vieira · Canoas/RS</span>
+      <span>Feito à mão em HTML, CSS e JavaScript, sem framework</span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
