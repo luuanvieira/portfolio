@@ -9,12 +9,12 @@
     catch (e) { location.href = 'mailto:' + b.dataset.copiar; }
   }));
 
-  if (!window.gsap || reduz) return;
+  if (!window.gsap) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
   /* ---------- rolagem suave ---------- */
   let lenis;
-  if (window.Lenis) {
+  if (window.Lenis && !reduz) {
     lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
