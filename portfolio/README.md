@@ -1,13 +1,15 @@
 # Portfólio: Luan Vieira
 
-Site pessoal feito à mão em HTML e CSS, sem framework. Mostra a trajetória e os projetos
-(Painel da Agência, Cifrei, Um Pé Sneaker Store e Passione Tattoo Studio).
+Site pessoal feito à mão em HTML, CSS e JavaScript, sem framework, com tema de supervisório industrial (IHM):
+sequência de inicialização, painel P&ID animado em canvas, alarme ativo, projetos como "unidades" com
+mini gráficos ao vivo e filtros por área (Backend, Dados, Web).
 
 ## Estrutura
 
 ```
 index.html    conteúdo da página
-style.css     estilos (tema "painel industrial")
+style.css     estilos (tema "supervisório industrial")
+script.js     animações e interações (canvas, contadores, filtros)
 favicon.svg
 img/          prints dos projetos (1280 px, WebP)
 ```
